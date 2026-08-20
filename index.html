@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Elaria & Abanoub | Engagement</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #EEE5DC;
+      color: #6E593C;
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ================= 1. OPENING SCREEN ================= */
+    .opening-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #EEE5DC;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      overflow: hidden;
+      padding: 20px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .opening-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .monogram-opening {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      color: #6E593C;
+      margin-bottom: 20px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    /* ================= ENVELOPE CARD ================= */
+    .envelope-card {
+      position: relative;
+      width: min(90vw, 650px);
+      aspect-ratio: 1.42 / 1;
+      border-radius: 16px;
+      z-index: 2;
+      cursor: pointer;
+      animation: cardPulse 3s infinite ease-in-out;
+    }
+
+    @keyframes cardPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .envelope-img-wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(110, 89, 60, 0.2);
+    }
+
+    .envelope-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* ================= WAX SEAL ================= */
+    .custom-wax-seal {
+      position: absolute;
+      top: 61.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(60px, 13vw, 85px);
+      height: clamp(60px, 13vw, 85px);
+      background: radial-gradient(circle at 30% 30%, #FFFDF9 0%, #F3EAE0 55%, #E1CEB8 85%, #C2AF97 100%);
+      border-radius: 48% 52% 51% 49% / 53% 47% 53% 47%;
+      box-shadow: 0 4px 12px rgba(90, 70, 45, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(110, 85, 55, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .custom-wax-seal::before {
+      content: '';
+      position: absolute;
+      width: 76%;
+      height: 76%;
+      border-radius: 50%;
+      border: 1px dashed #BAA48C;
+      opacity: 0.6;
+    }
+
+    .custom-wax-seal-text {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.3rem, 3.2vw, 1.8rem);
+      color: #4A3A27;
+      font-weight: bold;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.9), -1px -1px 1px rgba(60, 45, 30, 0.25);
+      user-select: none;
+      z-index: 11;
+      line-height: 1;
+    }
+
+    .open-text-hint {
+      margin-top: 20px;
+      text-align: center;
+      color: #6E593C;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.7rem, 2vw, 0.85rem);
+      letter-spacing: 2px;
+      font-weight: 500;
+      animation: fadeInOut 2.5s infinite ease-in-out;
+      z-index: 2;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ================= MUSIC BUTTON ================= */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: clamp(40px, 9vw, 48px);
+      height: clamp(40px, 9vw, 48px);
+      background-color: #8C7355;
+      color: #FFF;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 1000;
+      font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+      border: none;
+      outline: none;
+    }
+
+    /* ================= 2. MAIN INVITATION CARD ================= */
+    .invitation {
+      display: none;
+      opacity: 0;
+      width: min(92%, 800px);
+      margin: 20px auto;
+      background-color: #F8F4EE;
+      border: 1px solid #E2D7C7;
+      padding: clamp(18px, 4vw, 40px) clamp(12px, 3vw, 25px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+      transform: translateY(20px);
+    }
+
+    .invitation.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-border {
+      border: 1px solid #D6C4AD;
+      padding: clamp(15px, 3.5vw, 35px) clamp(10px, 2.5vw, 20px);
+    }
+
+    .monogram-header {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.3rem, 6.5vw, 3.5rem);
+      color: #6E593C;
+      margin-bottom: 12px;
+    }
+
+    .with-love {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+      letter-spacing: 3px;
+      color: #8C7355;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .script-hearts {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.4rem, 7.5vw, 4rem);
+      color: #6E593C;
+      font-weight: normal;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .future-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+      color: #4A3E31;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .heart-icon {
+      font-size: 1rem;
+      color: #8C7355;
+      margin-bottom: 20px;
+    }
+
+    .photo-container {
+      position: relative;
+      display: inline-block;
+      margin: 10px auto 25px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .photo-frame {
+      background: #FFFFFF;
+      padding: clamp(6px, 1.8vw, 10px) clamp(6px, 1.8vw, 10px) clamp(12px, 2.5vw, 16px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      position: relative;
+      z-index: 2;
+    }
+
+    .couple-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-container::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 100%;
+      height: 100%;
+      border: 1px solid #D6C4AD;
+      z-index: 1;
+    }
+
+    .script-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.8rem, 8.5vw, 4.5rem);
+      color: #6E593C;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .sub-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+      letter-spacing: 2.5px;
+      color: #8C7355;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .gold-divider {
+      width: 80%;
+      height: 1px;
+      background-color: #D6C4AD;
+      margin: 20px auto;
+      opacity: 0.7;
+    }
+
+    .details-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+      gap: 10px;
+    }
+
+    .detail-item {
+      flex: 1;
+      padding: 0 5px;
+    }
+
+    .detail-item:not(:last-child) {
+      border-right: 1px solid #D6C4AD;
+    }
+
+    .detail-icon {
+      font-size: 1.1rem;
+      color: #8C7355;
+      margin-bottom: 6px;
+    }
+
+    .detail-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.55rem, 1.4vw, 0.68rem);
+      letter-spacing: 1.5px;
+      color: #8C7355;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+      color: #4A3E31;
+      font-weight: 500;
+    }
+
+    .detail-sub {
+      font-size: clamp(0.88rem, 2.3vw, 1.15rem);
+      color: #6E593C;
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .countdown-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+      letter-spacing: 2.5px;
+      color: #8C7355;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .countdown-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(8px, 3vw, 20px);
+    }
+
+    .countdown-num {
+      font-size: clamp(1.6rem, 5.5vw, 2.8rem);
+      color: #6E593C;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .countdown-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.5rem, 1.2vw, 0.62rem);
+      letter-spacing: 1px;
+      color: #8C7355;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .countdown-colon {
+      font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+      color: #8C7355;
+      margin-bottom: 8px;
+    }
+
+    .venue-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.3rem, 7.5vw, 3.8rem);
+      color: #6E593C;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+
+    .map-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: clamp(8px, 2vw, 12px) clamp(18px, 4.5vw, 32px);
+      border: 1px solid #8C7355;
+      background: transparent;
+      color: #6E593C;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .map-button:hover {
+      background-color: #8C7355;
+      color: #FFF;
+    }
+
+    @media (max-width: 580px) {
+      .details-grid {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .detail-item:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid #D6C4AD;
+        padding-bottom: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING MUSIC BUTTON -->
+  <button class="music-btn" id="musicBtn" aria-label="Toggle Music">🎵</button>
+
+  <!-- 1. OPENING ENVELOPE SCREEN -->
+  <section class="opening-screen" id="openingScreen">
+    <div class="monogram-opening">E & A</div>
+
+    <div class="envelope-card" id="envelopeCard">
+      <div class="envelope-img-wrapper">
+        <img src="https://michilandchantal.com/canva/page1.jpg" alt="Wedding Invitation Envelope">
+      </div>
+
+      <div class="custom-wax-seal">
+        <span class="custom-wax-seal-text">E&A</span>
+      </div>
+    </div>
+
+    <div class="open-text-hint">
+      <strong>TAP SEAL TO OPEN</strong>
+    </div>
+  </section>
+
+  <!-- 2. MAIN INVITATION CARD -->
+  <main class="invitation" id="invitation">
+    <div class="invitation-border">
+
+      <div class="monogram-header">E & A</div>
+
+      <div class="with-love">WITH LOVE</div>
+      <h1 class="script-hearts">Two little hearts...</h1>
+      <h2 class="future-text">One beautiful future</h2>
+      <div class="heart-icon">♡</div>
+
+      <div class="photo-container">
+        <div class="photo-frame">
+          <img src="img.jpg" alt="Elaria and Abanoub" class="couple-img">
+        </div>
+      </div>
+
+      <h2 class="script-title">Elaria & Abanoub</h2>
+
+      <p class="sub-title">WE INVITE YOU TO CELEBRATE</p>
+
+      <div class="gold-divider"></div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="detail-icon">♢</div>
+          <div class="detail-label">DATE</div>
+          <div class="detail-value">Sunday</div>
+          <div class="detail-sub">30 August 2026</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">◷</div>
+          <div class="detail-label">TIME</div>
+          <div class="detail-value">6:00 PM</div>
+          <div class="detail-sub">Until late</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">⌖</div>
+          <div class="detail-label">VENUE</div>
+          <div class="detail-value">Grand Palace</div>
+          <div class="detail-sub">We are waiting for you</div>
+        </div>
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <div class="countdown-title">COUNTING THE DAYS</div>
+      <div class="countdown-display">
+        <div>
+          <div class="countdown-num" id="days">00</div>
+          <div class="countdown-label">DAYS</div>
+        </div>
+        <div class="countdown-colon">:</div>
+        <div>
+          <div class="countdown-num" id="hours">00</div>
+          <div class="countdown-label">HOURS</div>
+        </div>
+        <div class="countdown-colon">:</div>
+        <div>
+          <div class="countdown-num" id="minutes">00</div>
+          <div class="countdown-label">MINUTES</div>
+        </div>
+        <div class="countdown-colon">:</div>
+        <div>
+          <div class="countdown-num" id="seconds">00</div>
+          <div class="countdown-label">SECONDS</div>
+        </div>
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <div style="font-size: 1.1rem; color: #8C7355; margin-bottom: 5px;">❦</div>
+      <div class="sub-title">JOIN US</div>
+      <h3 class="venue-title">Grand Palace</h3>
+      <p class="detail-sub">Sunday, 30 August 2026 · 6:00 PM</p>
+
+      <a class="map-button" href="https://maps.app.goo.gl/9mQTZimvJgEskSnZA?g_st=iw" target="_blank" rel="noopener">
+        VIEW LOCATION
+      </a>
+
+    </div>
+  </main>
+
+  <audio id="weddingMusic" loop playsinline preload="auto">
+    <source src="wedding.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const openingScreen = document.getElementById("openingScreen");
+    const envelopeCard = document.getElementById("envelopeCard");
+    const invitation = document.getElementById("invitation");
+    const weddingMusic = document.getElementById("weddingMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let isPlaying = false;
+    let isOpen = false;
+
+    // دالة عالمية لتشغيل الصوت عند أول تفاعل
+    function playAudio() {
+      weddingMusic.muted = false;
+      weddingMusic.volume = 1.0;
+      
+      const playPromise = weddingMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          musicBtn.textContent = "🎵";
+        }).catch(() => {
+          isPlaying = false;
+          musicBtn.textContent = "🔇";
+        });
+      }
+    }
+
+    function handleEnvelopeOpen(e) {
+      if (e) e.preventDefault();
+      
+      playAudio();
+
+      if (isOpen) return;
+      isOpen = true;
+
+      envelopeCard.style.animation = "none";
+
+      setTimeout(function () {
+        openingScreen.classList.add("fade-out");
+      }, 300);
+
+      setTimeout(function () {
+        openingScreen.style.display = "none";
+        invitation.classList.add("visible");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 900);
+    }
+
+    envelopeCard.addEventListener("click", handleEnvelopeOpen);
+
+    musicBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (isPlaying) {
+        weddingMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = "🔇";
+      } else {
+        playAudio();
+      }
+    });
+
+    // العداد التنازلي
+    const weddingDate = new Date(2026, 7, 30, 18, 0, 0).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) return;
+
+      document.getElementById("days").textContent = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+
+</html>
